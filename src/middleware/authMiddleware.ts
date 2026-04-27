@@ -56,10 +56,6 @@ function getTokenFromRequest(req: Request): string | null {
         return headerToken;
     }
 
-    if (req.cookies?.token) {
-        return req.cookies.token;
-    }
-
     return null;
 }
 

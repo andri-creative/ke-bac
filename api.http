@@ -1,4 +1,4 @@
-@URL = http://localhost:3030/v1
+@URL = http://localhost:3030/api/v1
 @clientTime = {{$timestamp}}
 @token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFkbWluQGtlLmNvLmlkIiwiaWF0IjoxNzc3MzA0NDYzLCJleHAiOjE3NzczOTA4NjN9.RKmoxIG1L9j717Naoa73LkZQ9tcPM150GtvbexyAx7k
 
@@ -21,3 +21,44 @@ x-client-time: {{clientTime}}
 GET {{URL}}/auth/me
 Authorization: Bearer {{token}}
 x-client-time: {{clientTime}}
+
+### Categori
+GET {{URL}}/categories
+Content-Type: application/json
+x-client-time: {{clientTime}}
+Authorization: Bearer {{token}}
+
+### Get Categori By ID
+GET {{URL}}/categories/1
+Content-Type: application/json
+x-client-time: {{clientTime}}
+Authorization: Bearer {{token}}
+
+### Create Categori
+POST {{URL}}/categories
+Content-Type: application/json
+x-client-time: {{clientTime}}
+Authorization: Bearer {{token}}
+
+{
+    "name": "Food",
+    "type": "expense",
+    "isActive": true
+}
+
+### Update Categori
+PUT {{URL}}/categories/1
+Content-Type: application/json
+x-client-time: {{clientTime}}
+Authorization: Bearer {{token}}
+
+{
+    "name": "Food & Beverages",
+    "isActive": true
+}
+
+### Delete Categori
+DELETE {{URL}}/categories/1
+Content-Type: application/json
+x-client-time: {{clientTime}}
+Authorization: Bearer {{token}}
